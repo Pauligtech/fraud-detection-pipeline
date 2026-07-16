@@ -1,0 +1,16 @@
+*.key
+credentials
+data/creditcard.csv
+deploy/evaluate_logs/
+deploy/register_logs/
+pipeline/evaluate_logs/
+pipeline/register_logs/
+pycache/
+*.pyc
+.venv/
+*.egg-info/
+/conda.yaml
+/python_env.yaml
+/requirements.txt
+.amlignore
+.amlignore.amltmp

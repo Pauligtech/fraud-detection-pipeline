@@ -1,0 +1,10 @@
+$schema: https://azuremlschemas.azureedge.net/latest/modelVersionPackage.schema.json
+target_environment: fraud-model-package-env
+inferencing_server:
+  type: azureml_online
+  code_configuration:
+    code: .
+    scoring_script: score.py
+base_environment_source:
+  type: environment_asset
+  resource_id: azureml:fraud-pipeline-env@latest

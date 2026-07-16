@@ -1,0 +1,13 @@
+name: fraud-pipeline-env
+channels: [conda-forge]
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - scikit-learn==1.5.*
+      - pandas
+      - mlflow
+      - azureml-mlflow
+      - azure-ai-ml
+      - azure-identity
+      - azureml-inference-server-http

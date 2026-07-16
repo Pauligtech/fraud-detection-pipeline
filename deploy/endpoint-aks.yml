@@ -1,0 +1,4 @@
+$schema: https://azuremlschemas.azureedge.net/latest/kubernetesOnlineEndpoint.schema.json
+name: fraud-endpoint-prod
+compute: azureml:<your-attached-aks-compute-name>   # replace after attaching AKS to the workspace
+auth_mode: key

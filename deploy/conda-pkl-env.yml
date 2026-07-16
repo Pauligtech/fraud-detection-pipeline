@@ -1,0 +1,14 @@
+name: fraud-pkl-env
+channels: [conda-forge]
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - scikit-learn==1.9.0
+      - pandas
+      - mlflow
+      - azureml-mlflow
+      - azure-ai-ml
+      - azure-identity
+      - skops
+      - azureml-inference-server-http

@@ -1,0 +1,10 @@
+$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineDeployment.schema.json
+name: fraud-pkl-dev
+endpoint_name: fraud-endpoint-dev
+model: azureml:fraud-model-pkl@latest
+code_configuration:
+  code: .
+  scoring_script: score.py
+environment: azureml:fraud-pkl-env@latest
+instance_type: Standard_F2s_v2
+instance_count: 1

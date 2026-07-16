@@ -1,0 +1,52 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+display_name: fraud-detection-training-pipeline
+experiment_name: fraud-detection-training
+settings:
+  default_compute: azureml:cpu-cluster
+
+inputs:
+  raw_data:
+    type: uri_file
+    path: azureml:fraud-data@latest
+  n_estimators: 300
+  max_depth: 10
+  min_avg_precision: 0.75
+  subscription_id: ""
+  resource_group: ""
+  workspace: ""
+  model_name: fraud-model
+
+jobs:
+  prep_step:
+    type: command
+    component: file:./components/prep.yml
+    inputs:
+      raw_data: ${{parent.inputs.raw_data}}
+
+  train_step:
+    type: command
+    component: file:./components/train.yml
+    inputs:
+      train_data: ${{parent.jobs.prep_step.outputs.train_data}}
+      n_estimators: ${{parent.inputs.n_estimators}}
+      max_depth: ${{parent.inputs.max_depth}}
+
+  evaluate_step:
+    type: command
+    component: file:./components/evaluate.yml
+    inputs:
+      model_input: ${{parent.jobs.train_step.outputs.model_output}}
+      test_data: ${{parent.jobs.prep_step.outputs.test_data}}
+      min_avg_precision: ${{parent.inputs.min_avg_precision}}
+
+  register_step:
+    type: command
+    component: file:./components/register.yml
+    inputs:
+      model_input: ${{parent.jobs.train_step.outputs.model_output}}
+      metrics_input: ${{parent.jobs.evaluate_step.outputs.metrics_output}}
+      subscription_id: ${{parent.inputs.subscription_id}}
+      resource_group: ${{parent.inputs.resource_group}}
+      workspace: ${{parent.inputs.workspace}}
+      model_name: ${{parent.inputs.model_name}}

@@ -1,0 +1,23 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: train_fraud_model
+display_name: Train fraud model
+inputs:
+  train_data:
+    type: uri_folder
+  n_estimators:
+    type: integer
+    default: 300
+  max_depth:
+    type: integer
+    default: 10
+outputs:
+  model_output:
+    type: uri_folder
+code: ../src
+environment: azureml:fraud-pipeline-env@latest
+command: >-
+  python train.py
+  --train_data ${{inputs.train_data}}
+  --n_estimators ${{inputs.n_estimators}}
+  --max_depth ${{inputs.max_depth}}
+  --model_output ${{outputs.model_output}}

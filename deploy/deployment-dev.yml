@@ -1,0 +1,10 @@
+$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineDeployment.schema.json
+name: fraud-dev
+endpoint_name: fraud-endpoint-dev
+model: azureml:fraud-model@latest
+code_configuration:
+  code: .
+  scoring_script: score.py
+environment: azureml:fraud-pipeline-env@latest
+instance_type: Standard_F2s_v2
+instance_count: 1

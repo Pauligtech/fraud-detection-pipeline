@@ -1,0 +1,10 @@
+$schema: https://azuremlschemas.azureedge.net/latest/kubernetesOnlineDeployment.schema.json
+name: fraud-prod
+endpoint_name: fraud-endpoint-prod
+model: azureml:fraud-model@latest
+code_configuration:
+  code: .
+  scoring_script: score.py
+environment: azureml:fraud-pipeline-env@latest
+instance_type: defaultinstancetype
+instance_count: 2
